@@ -48,11 +48,10 @@ let heroEdge=false;
 function renderHero(){
   const w=WORKFLOWS.orders,row=w.run(heroEdge?w.edge:w.normal);
   heroSample.dataset.edge=String(heroEdge);
-  el("hero-state").textContent=heroEdge?"Review required":"Batch cleared";
+  el("hero-state").textContent=heroEdge?"Review required":"Ready";
   el("hero-input").textContent=row[0];
   el("hero-output").textContent=row[2];
-  el("hero-run-label").textContent=heroEdge?"Restore standard order batch":"Try missing + duplicate orders";
-  el("flow-received").textContent=heroEdge?"PO-21 · 21":"PO-21 · 22";
+  heroRun.textContent=heroEdge?"Restore standard order batch":"Try missing + duplicate orders";
 }
 heroRun.addEventListener("click",()=>{
   heroEdge=!heroEdge;renderHero();heroSample.classList.remove("flash");
@@ -60,4 +59,4 @@ heroRun.addEventListener("click",()=>{
   heroSample.classList.add("flash");
 });
 renderHero();
-if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){requestAnimationFrame(()=>heroSample.classList.add("flash"));}
+
