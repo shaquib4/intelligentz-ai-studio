@@ -22,7 +22,7 @@ let selected="leads",edge=false;
 function updateBrief(){
   const topic=interest.value,subject="Intelligentz project enquiry: "+topic;
   const body="Hi Intelligentz,\n\nI’d like to discuss "+topic.toLowerCase()+".\n\nWhat starts the workflow:\nTools involved:\nWhere it gets stuck:\nWhat a successful test would look like:\n\nThanks,";
-  el("email-brief").href="mailto:khanshaquib21@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  el("preview-brief").textContent=subject+"\n\n"+body;
 }
 function render(announce=true){
   const w=WORKFLOWS[selected];
@@ -40,7 +40,7 @@ btns.forEach(b=>b.addEventListener("click",()=>choose(b.dataset.key)));
 document.querySelectorAll("a[data-jump]").forEach(a=>a.addEventListener("click",()=>choose(a.dataset.jump)));
 el("normal").addEventListener("click",()=>{edge=false;render()});el("exception").addEventListener("click",()=>{edge=true;render()});
 document.querySelector(".sample-link").addEventListener("click",()=>{interest.value=NAMES[selected];updateBrief()});
-interest.addEventListener("change",updateBrief);updateBrief();render(false);
+interest.addEventListener("change",updateBrief);el("email-brief").addEventListener("click",()=>{const panel=el("preview-brief");panel.hidden=!panel.hidden;el("email-brief").setAttribute("aria-expanded",String(!panel.hidden));});updateBrief();render(false);
 
 /* Independent, no-network hero demonstration. Uses the same reconciliation function as the lab. */
 const heroRun=el("hero-run"),heroSample=heroRun.closest(".hero-sample");

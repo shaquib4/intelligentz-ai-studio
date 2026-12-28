@@ -18,3 +18,5 @@
 
 
 .caption-link{text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;margin-block:-15px}.caption-link:hover{color:var(--yellow)}@media(max-width:740px){.caption-link{display:none}}
+
+.review-banner{background:#f4b74a;color:#151918;font:700 13px/1.5 'IBM Plex Sans',sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2}.preview-brief{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;background:#f3f4f0;color:#141918;padding:14px;border-radius:4px;font:14px/1.45 monospace}.preview-brief[hidden]{display:none}
