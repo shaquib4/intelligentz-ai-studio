@@ -42,3 +42,21 @@ el("normal").addEventListener("click",()=>{edge=false;render()});el("exception")
 document.querySelector(".sample-link").addEventListener("click",()=>{interest.value=NAMES[selected];updateBrief()});
 interest.addEventListener("change",updateBrief);updateBrief();render(false);
 
+/* Independent, no-network hero demonstration. Uses the same reconciliation function as the lab. */
+const heroRun=el("hero-run"),heroSample=heroRun.closest(".hero-sample");
+let heroEdge=false;
+function renderHero(){
+  const w=WORKFLOWS.orders,row=w.run(heroEdge?w.edge:w.normal);
+  heroSample.dataset.edge=String(heroEdge);
+  el("hero-state").textContent=heroEdge?"Review required":"Ready";
+  el("hero-input").textContent=row[0];
+  el("hero-output").textContent=row[2];
+  heroRun.textContent=heroEdge?"Restore standard order batch":"Try missing + duplicate orders";
+}
+heroRun.addEventListener("click",()=>{
+  heroEdge=!heroEdge;renderHero();heroSample.classList.remove("flash");
+  void heroSample.offsetWidth;
+  heroSample.classList.add("flash");
+});
+renderHero();
+

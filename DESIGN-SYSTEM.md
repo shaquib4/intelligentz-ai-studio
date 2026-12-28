@@ -1,12 +1,10 @@
-# Intelligentz / design system
-
-UI/UX Pro Max guidance, pinned 336a501bafa5d34c3d91f39b45d35636d410252b. Direct review of the B2B Service profile, Accessible & Ethical + Minimalism & Swiss Style, Feature-Rich Showcase + Trust / Interactive Product Demo, Developer Mono typography/Modern Professional guidance and quick-reference §1–§9. Local project contains no external skill code.
-
-- Audience: operations managers, small businesses and engineering teams evaluating an independent custom software/automation service.
-- Visual strategy: paper / navy / one cobalt brand accent, crisp rectangular controls, original relay sculpture, high contrast. No stock photographs, glow effects, decorative card piles, fake logos, testimonials or ROI claims.
-- Content: explicit services / tested illustrative workflow / define-build-test / quote-based project enquiry.
-- Type: self-hosted, OFL-licensed Space Grotesk display and IBM Plex Sans body, font-display swap. 16px+ body; restrained monospace labels.
-- Accessibility: 4.5:1 text contrast target, labeled controls, keyboard focus, visible pressed state, 44px or larger actionable surfaces, reduced-motion rule, native select, descriptive meaningful image.
-- Performance: static HTML/CSS/JS, WebP, local fonts, dimensioned artwork. No 3rd-party calls, storage, loading spinner or continuous animation.
-- Credibility: interactive synthetic data rather than fake results. User-approved project scope and price, clear mailto behavior.
+# Intelligentz: systems in motion, design concept
+## Benchmark: official visual inspections, 28 December 2026
+- https://www.work.co/ — restrained editorial type/grid, work-first project imagery directly below proposition. Strength: real artefacts carry credibility. Weakness for a young firm: relying on existing well-known client quotes. Use a real proof-of-concept instead.
+- https://faculty.ai/en-gb/home and https://faculty.ai/en-gb/ai-strategy-and-solution-development — full-bleed imagery of practical deployment settings, bold visual identity, outcomes grounded in working contexts. Strength: substantial imagery recasts AI as real work. Weakness: fullscreen branding delays direct action. Use compelling hero art and visible CTA together, clearly label illustration.
+- https://www.thoughtworks.com/what-we-do/enterprise-ai — architectural/video hero, short production-governance value proposition, clear service breakdown. Strength: delivery framing and iteration. Weakness: dense corporate navigation and cookie overlays. Use lean IA, no decorative autoplay or generic enterprise portal.
+- https://scale.com/enterprise — authoritative big typography with curated industry imagery, visual whitespace, case results and delivery explanation. Strength: actual operational outcomes. Weakness for this project: a generalized industry gallery or customer metrics would lack substantiation. Use distinct, synthetic but functional solution previews and transparent test acceptance.
+## Applied UI/UX Pro Max (pinned 336a501bafa5d34c3d91f39b45d35636d410252b)
+Direct review of Skill.md, quick-reference, B2B Service + Accessible & Ethical + Swiss Minimalism, Feature-Rich Showcase + Trust, Interactive Product Demo. Apply legible hierarchy, purposeful art direction and outcome-first proof. Keep contrast, 44px controls, visible focus, alt/role labels, responsive grids, skip link, native select, reduced-motion and local assets. No generated claims, clients, awards, certifications, unsupported pricing or stats.
+Prior v3 was a light page with decorative knot artwork. This option uses immersive generated architectural artwork (labelled illustrative; not customer work), dark editorial typography, practical demonstration at first screen, three narrated solution examples, actionable test lab, and quote-first contact. The generated visual is original; no competitor image or branding reproduced.
 
