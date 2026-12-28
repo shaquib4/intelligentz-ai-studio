@@ -8,9 +8,37 @@ documents:{tag:"Extraction",title:"A missing field shouldn’t slip through.",in
 integrations:{tag:"Delivery",title:"Retry the message, not the side effect.",intro:"Keep a delivery receipt for each event so that repeating a webhook doesn't repeat the work.",normal:{event:"evt_214",seen:[]},edge:{event:"evt_214",seen:["evt_214"]},run(x){const seen=x.seen.includes(x.event);return["Webhook received · "+x.event,seen?"A completed receipt already exists for this event.":"No completed receipt exists for this event.",seen?"Acknowledge the retry without creating another job.":"Create one downstream job and record its delivery receipt."]}},
 engineering:{tag:"Reliability",title:"Make a bug reproducible.",intro:"A sample order endpoint should return an empty line list for an empty order, not a server error.",normal:{id:"A-40",lines:["item-1","item-2"]},edge:{id:"A-41",lines:null},run(x){const lines=x.lines??[];return["GET /orders/"+x.id,Array.isArray(x.lines)?"Line items are present.":"The upstream line list is null. Normalize it to an empty list.","Return HTTP 200 with "+lines.length+" line items. "+(lines.length?"Verify the everyday path.":"Keep this input as a regression test.")]}}
 };
+const ACCEPTANCE={
+ leads:"Replaying one enquiry never creates a second CRM record.",
+ orders:"Report the missing order and the duplicate separately.",
+ support:"An unsupported question never becomes an invented answer.",
+ documents:"A missing total stops the invoice draft from advancing.",
+ integrations:"The same event ID never creates a second downstream job.",
+ engineering:"A null line-item list returns a valid empty list, not an error."
+};
+const NAMES={leads:"Lead intake",orders:"Order reconciliation",support:"Support answers",documents:"Document review",integrations:"App integrations",engineering:"Custom engineering"};
 const el=id=>document.getElementById(id),btns=Array.from(document.querySelectorAll("button[data-key]")),interest=el("interest");
 let selected="leads",edge=false;
-function updateBrief(){const topic=interest.value,subject="Intelligentz project enquiry: "+topic,body="Hi Shaquib,\n\nI’d like to discuss "+topic.toLowerCase()+".\n\nWhat starts the workflow:\nTools involved:\nWhere it gets stuck:\nWhat a successful test would look like:\n\nThanks,";el("email-brief").href="mailto:khanshaquib21@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)}
-function render(announce=true){const w=WORKFLOWS[selected];btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===selected)));el("normal").setAttribute("aria-pressed",String(!edge));el("exception").setAttribute("aria-pressed",String(edge));el("sample-tag").textContent=w.tag;el("sample-title").textContent=w.title;el("sample-intro").textContent=w.intro;const row=w.run(edge?w.edge:w.normal);["input","check","output"].forEach((id,i)=>el(id).textContent=row[i]);if(announce)el("announcement").textContent=w.tag+", "+(edge?"exception":"standard")+" case. "+row[2]}
-btns.forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.key;edge=false;interest.value=b.textContent.trim();updateBrief();render()}));
-el("normal").addEventListener("click",()=>{edge=false;render()});el("exception").addEventListener("click",()=>{edge=true;render()});interest.addEventListener("change",updateBrief);updateBrief();render(false);
+function updateBrief(){
+  const topic=interest.value,subject="Intelligentz project enquiry: "+topic;
+  const body="Hi Intelligentz,\n\nI’d like to discuss "+topic.toLowerCase()+".\n\nWhat starts the workflow:\nTools involved:\nWhere it gets stuck:\nWhat a successful test would look like:\n\nThanks,";
+  el("email-brief").href="mailto:khanshaquib21@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+function render(announce=true){
+  const w=WORKFLOWS[selected];
+  btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===selected)));
+  el("normal").setAttribute("aria-pressed",String(!edge));el("exception").setAttribute("aria-pressed",String(edge));
+  el("sample-tag").textContent=w.tag;el("sample-title").textContent=w.title;el("sample-intro").textContent=w.intro;
+  const row=w.run(edge?w.edge:w.normal);
+  ["input","check","output"].forEach((id,i)=>el(id).textContent=row[i]);
+  el("result").dataset.state=edge?"exception":"normal";
+  const test=document.createElement("strong");test.textContent="Test: ";el("acceptance").replaceChildren(test,document.createTextNode(ACCEPTANCE[selected]));
+  if(announce)el("announcement").textContent=w.tag+", "+(edge?"exception":"standard")+" case. "+row[2];
+}
+function choose(key){if(!Object.hasOwn(WORKFLOWS,key))return;selected=key;edge=false;interest.value=NAMES[selected];updateBrief();render()}
+btns.forEach(b=>b.addEventListener("click",()=>choose(b.dataset.key)));
+document.querySelectorAll("a[data-jump]").forEach(a=>a.addEventListener("click",()=>choose(a.dataset.jump)));
+el("normal").addEventListener("click",()=>{edge=false;render()});el("exception").addEventListener("click",()=>{edge=true;render()});
+document.querySelector(".sample-link").addEventListener("click",()=>{interest.value=NAMES[selected];updateBrief()});
+interest.addEventListener("change",updateBrief);updateBrief();render(false);
+
